@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "season": "advent",
+  "nabNotice": "Scripture texts in this work are taken from the New American Bible with Revised New Testament and Revised Psalms and are used by permission of the copyright owner. All Rights Reserved.",
+  "readingsUrl": {
+    "en": "https://bible.usccb.org/bible/readings/112926.cfm",
+    "es": "https://bible.usccb.org/es/bible/lecturas/112926.cfm"
+  },
+  "en": {
+    "headline": "Stay awake: Advent begins",
+    "title": "First Sunday of Advent",
+    "quote": {
+      "text": "… I say to all: ‘Watch!’",
+      "ref": "Mark 13:37"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflection",
+      "body": [
+        "Today a new Church year begins with the First Sunday of Advent. The stores are already full of Christmas, but the Church asks us to slow down and wait.",
+        "In the Gospel Jesus compares us to servants left in charge of a house while the master travels. Each has work to do, and the gatekeeper must keep watch, because no one knows when the master will return. Evening, midnight, cockcrow or morning, he wants to find us awake.",
+        "Saint Paul reminds the Corinthians that they lack no spiritual gift while they wait for the Lord. God has already given us what we need for the waiting: his Word, the Eucharist, and one another. Advent is the season to use those gifts well.",
+        "Watching is not worry. Isaiah prays, “Yet, Lord, you are our father; we are the clay and you our potter.” To keep watch is to let God shape us: a little more prayer, a little less noise, an honest look at our hearts, a kindness to someone who waits alone. Light the first candle of the Advent wreath this week and make room for the One who comes."
+      ],
+      "question": "What is one way you will stay awake for Christ this Advent?"
+    },
+    "announcements": [
+      {
+        "title": "Becoming Catholic (OCIA)",
+        "body": "Curious about the faith? OCIA offers a place to ask questions and explore without commitment. Visit our website to start an inquiry."
+      },
+      {
+        "title": "Church Mission Congress",
+        "body": "Diocese of Yakima online planning follow-up, Wednesday, December 2, 6:00 to 8:30 PM, on Zoom. For parish leaders, catechists, youth ministers, youth and all interested. Register by November 30."
+      },
+      {
+        "title": "Catholic Charities Christmas Collection",
+        "body": "As is our custom, all money collected on Christmas Eve, December 24, and Christmas Day, December 25, goes directly to Catholic Charities Serving Central Washington for its many social services across the Diocese. To support your parish during this time, send your gift to the parish office or place it in the collection before or after December 24 and 25."
+      }
+    ],
+    "formed": {
+      "title": "Opening the Word: First Sunday of Advent, Year B",
+      "blurb": "A short reflection on this Sunday's Gospel and Jesus' call to stay awake. Watch it together as Advent begins and talk about how your family will prepare for Christmas."
+    },
+    "cta": {
+      "label": "Advent prayers from the bishops",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "First Reading",
+        "ref": "Isaiah 63:16b-17, 19b; 64:2-7"
+      },
+      {
+        "label": "Psalm",
+        "ref": "Psalm 80:2-3, 15-16, 18-19"
+      },
+      {
+        "label": "Second Reading",
+        "ref": "1 Corinthians 1:3-9"
+      },
+      {
+        "label": "Gospel",
+        "ref": "Mark 13:33-37"
+      }
+    ]
+  },
+  "es": {
+    "headline": "Velen: comienza el Adviento",
+    "title": "Primer Domingo de Adviento",
+    "quote": {
+      "text": "… lo digo para todos: permanezcan alerta.",
+      "ref": "Marcos 13:37"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflexión",
+      "body": [
+        "Hoy comienza un nuevo año litúrgico con el Primer Domingo de Adviento. Las tiendas ya están llenas de Navidad, pero la Iglesia nos pide ir más despacio y esperar.",
+        "En el Evangelio, Jesús nos compara con los servidores a quienes se les encarga la casa mientras el dueño está de viaje. Cada uno tiene su trabajo, y el portero debe velar, porque nadie sabe cuándo volverá el dueño. Al anochecer, a medianoche, al canto del gallo o al amanecer, quiere encontrarnos despiertos.",
+        "San Pablo recuerda a los corintios que no les falta ningún don espiritual mientras esperan al Señor. Dios ya nos ha dado lo que necesitamos para la espera: su Palabra, la Eucaristía y los unos a los otros. El Adviento es el tiempo de usar bien esos dones.",
+        "Velar no es preocuparse. Isaías reza: «Sin embargo, Señor, tú eres nuestro padre; nosotros somos el barro y tú el alfarero». Velar es dejar que Dios nos moldee: un poco más de oración, un poco menos de ruido, una mirada honesta a nuestro corazón, una bondad hacia alguien que espera solo. Encienda esta semana la primera vela de la corona de Adviento y haga lugar para Aquel que viene."
+      ],
+      "question": "¿De qué manera se mantendrá despierto para Cristo en este Adviento?"
+    },
+    "announcements": [
+      {
+        "title": "Hacerse católico (OICA)",
+        "body": "¿Tiene curiosidad por la fe? OICA ofrece un lugar para hacer preguntas y explorar sin compromiso. Visite nuestro sitio web para iniciar una solicitud."
+      },
+      {
+        "title": "Congreso Misionero de la Iglesia",
+        "body": "Sesión diocesana de seguimiento en línea de la Diócesis de Yakima, el miércoles 2 de diciembre, de 6:00 a 8:30 p. m., por Zoom. Para líderes parroquiales, catequistas, ministros de jóvenes, jóvenes y todo interesado. Regístrese antes del 30 de noviembre."
+      },
+      {
+        "title": "Colecta de Navidad para Caridades Católicas",
+        "body": "Como es nuestra costumbre, todo el dinero recogido en la Nochebuena, 24 de diciembre, y el Día de Navidad, 25 de diciembre, va directamente a Caridades Católicas del Centro de Washington para sus muchos servicios sociales en la Diócesis. Para apoyar a su parroquia en este tiempo, envíe su donativo a la oficina parroquial o colóquelo en la colecta antes o después del 24 y 25 de diciembre."
+      }
+    ],
+    "formed": {
+      "title": "Abriendo la Palabra: Primer Domingo de Adviento, Año B",
+      "blurb": "Una breve reflexión sobre el Evangelio de este domingo y el llamado de Jesús a mantenernos despiertos. Mírenlo juntos al comenzar el Adviento y conversen sobre cómo su familia se preparará para la Navidad."
+    },
+    "cta": {
+      "label": "Oraciones de Adviento de los obispos",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "Primera lectura",
+        "ref": "Isaías 63:16b-17, 19b; 64:2-7"
+      },
+      {
+        "label": "Salmo",
+        "ref": "Salmo 80:2-3, 15-16, 18-19"
+      },
+      {
+        "label": "Segunda lectura",
+        "ref": "1 Corintios 1:3-9"
+      },
+      {
+        "label": "Evangelio",
+        "ref": "Marcos 13:33-37"
+      }
+    ],
+    "translationReviewed": true
+  }
+}

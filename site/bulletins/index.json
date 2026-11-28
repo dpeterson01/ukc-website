@@ -2,6 +2,24 @@
   "version": 1,
   "issues": [
     {
+      "date": "2026-11-29",
+      "title": "Weekly Parish Bulletin",
+      "path": "/bulletins/2026/2026-11-29-bulletin.pdf",
+      "bytes": 3025097,
+      "sha256": "6c549b88c59e81d1d282b5d5dc6fdf5af9273fc7741b5f12db98c1f3bd9e93d8",
+      "publishedAt": "2026-11-28T20:00:10.084Z",
+      "liturgicalTitle": {
+        "en": "First Sunday of Advent",
+        "es": "Primer Domingo de Adviento"
+      },
+      "headline": {
+        "en": "Stay awake: Advent begins",
+        "es": "Velen: comienza el Adviento"
+      },
+      "season": "advent",
+      "summary": true
+    },
+    {
       "date": "2026-11-22",
       "title": "Weekly Parish Bulletin",
       "path": "/bulletins/2026/2026-11-22-bulletin.pdf",
