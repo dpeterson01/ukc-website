@@ -53,6 +53,18 @@ jobs:
       - name: Committed bulletin archive matches the manifest
         run: node scripts/build-bulletins.mjs --check
 
+      - name: Notice bar has no Mass times
+        run: node scripts/verify-announcements.mjs
+
+      - name: Mass schedule exceptions follow the contract
+        run: node scripts/verify-services.mjs
+
+      - name: Schedule generator
+        run: node scripts/test-build-schedule.mjs
+
+      - name: Committed schedule blocks match services.json
+        run: node scripts/build-schedule.mjs --check
+
   api:
     name: Forms API
     runs-on: ubuntu-latest

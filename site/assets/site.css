@@ -929,3 +929,205 @@
     text-align: left;
   }
 }
+
+/* ============================================================
+   Mass schedule exceptions, written by scripts/build-schedule.mjs
+   from site/bulletins/services.json. Markup lives between the
+   generated:* markers; never edit it by hand.
+   ============================================================ */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* D2: link after the standing weekend times. The bar is short, so the hit
+   area reaches past it vertically rather than making the bar taller. */
+.utility-bar__changes {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
+  color: var(--color-gold-screen);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.utility-bar__changes:hover { color: var(--color-warm-white); }
+
+.utility-bar__times .label,
+.utility-bar__times .time { white-space: nowrap; }
+
+/* S1: change notice before the page h1 (notification-banner pattern). */
+.svc-notice {
+  background: var(--color-navy);
+  padding: 0 var(--space-5);
+}
+
+.svc-notice__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  border: var(--border-w-banner) solid var(--color-navy);
+  background: var(--color-warm-white);
+}
+
+.svc-notice__title {
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-navy);
+  color: var(--color-warm-white);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.svc-notice__list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-5) var(--space-1);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.svc-notice__day {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-w-hair) solid var(--border-hairline);
+}
+
+.svc-notice__day:last-child { border-bottom: 0; }
+
+.svc-notice__date,
+.svc-notice__more a,
+.holyday-next[href] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-navy);
+  text-underline-offset: 3px;
+}
+
+.svc-notice__date {
+  justify-self: start;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.svc-notice__more {
+  margin: 0;
+  padding: 0 var(--space-5) var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* One service, shared by the notice and the Mass page list. */
+.svc {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 10px;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  color: var(--fg-default);
+}
+
+.svc__church { font-weight: 600; }
+.svc__church--sjb { color: var(--color-sjb-green); }
+.svc__church--ic { color: var(--color-marian-blue); }
+.svc__church--both { color: var(--color-navy); }
+.svc__struck { color: var(--fg-muted); }
+
+.svc__note {
+  width: 100%;
+  color: var(--fg-muted);
+  font-size: 15px;
+}
+
+.svc-tag {
+  display: inline-block;
+  padding: 1px var(--space-2);
+  border: var(--border-w-hair) solid var(--color-navy);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-navy);
+}
+
+.svc-tag--holy {
+  background: var(--color-navy);
+  color: var(--color-warm-white);
+}
+
+.svc-tag--feast {
+  border-color: var(--color-gold-print);
+  background: var(--bg-surface-alt);
+}
+
+/* M1: upcoming changes on the Mass page. */
+.svc-season__title {
+  margin: var(--space-5) 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.svc-day {
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-w-hair) solid var(--border-hairline);
+  scroll-margin-top: 96px;
+}
+
+.svc-day__date {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-navy);
+}
+
+.svc-slot {
+  margin: 6px 0;
+  padding: var(--space-2) 14px;
+  background: var(--bg-surface);
+  border-left: var(--border-w-banner) solid var(--border-hairline);
+}
+
+.svc-slot--sjb { border-left-color: var(--color-sjb-green); }
+.svc-slot--ic { border-left-color: var(--color-marian-blue); }
+.svc-slot--both { border-left-color: var(--color-navy); }
+
+#upcoming { scroll-margin-top: 96px; }
+
+/* M2: next date beside each holy day. */
+.holyday-next {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.holyday-next[href] { display: flex; min-height: 44px; }
+
+@media (max-width: 720px) {
+  .svc-notice { padding: 0; }
+  .svc-notice__title,
+  .svc-notice__list,
+  .svc-notice__more { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .svc { font-size: 16px; }
+}

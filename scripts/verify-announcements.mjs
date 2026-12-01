@@ -5,6 +5,12 @@
  * the rules in its header comment. Runs on plain Node, no dependencies:
  *
  *   node scripts/verify-announcements.mjs
+ *   node scripts/verify-announcements.mjs --today 2026-12-03
+ *
+ * Mass times do not belong here (decision D3, 2026-12-01). Schedule changes live
+ * only in site/bulletins/services.json, which scripts/build-schedule.mjs renders
+ * into the pages. So a current or future notice whose text names a clock time
+ * fails; expired notices may keep theirs as a record.
  */
 import { readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -22,6 +28,19 @@ const ENTRY_KEYS = new Set(['id', 'start', 'end', ...LANGS]);
 const COPY_KEYS = new Set(['label', 'text', 'cta']);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const SAFE_HREF = /^(https:\/\/|\.\.?\/|\/)/;
+
+/* "9 a.m.", "6:00 PM", "10:30 p. m.", "18:00", "9am". */
+const CLOCK = /\b\d{1,2}(?::[0-5]\d)?\s*(?:[ap]\.?\s?m\b\.?)|\b(?:[01]?\d|2[0-3]):[0-5]\d\b/i;
+
+const args = process.argv.slice(2);
+const todayArg = args.includes('--today') ? args[args.indexOf('--today') + 1] : null;
+if (todayArg !== null && !ISO.test(todayArg)) {
+  console.error('--today needs a YYYY-MM-DD date');
+  process.exit(2);
+}
+/* The parish's calendar day, so a notice ending tonight still counts as current. */
+const pacific = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const today = todayArg ?? pacific;
 
 const failures = [];
 const notes = [];
@@ -94,6 +113,16 @@ list.forEach((entry, i) => {
       }
     }
 
+    if (ISO.test(entry.end || '') && entry.end >= today) {
+      for (const [key, value] of [['label', copy.label], ['text', copy.text], ['cta', copy.cta?.text]]) {
+        const hit = typeof value === 'string' && value.match(CLOCK);
+        if (hit) {
+          fail(at, `${key} names a time ("${hit[0].trim()}"). Mass times and schedule changes go in `
+            + 'site/bulletins/services.json, not the notice bar');
+        }
+      }
+    }
+
     for (const key of ['label', 'text']) {
       if (typeof copy[key] === 'string' && copy[key].includes('\u2014')) {
         fail(at, `${key} uses an em dash, which is against house style`);
@@ -102,8 +131,6 @@ list.forEach((entry, i) => {
   }
 });
 
-const now = new Date();
-const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 const active = list.filter((e) => e.start <= today && today <= e.end);
 notes.push(`${list.length} notice(s) defined`);
 notes.push(active.length
