@@ -10,9 +10,11 @@ permissions:
   pages: write
   id-token: write
 
+# Shared with the schedule bot (schedule-pages.yml). Queue rather than cancel,
+# so a production deploy and a bot rebuild always run to the end one at a time.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -35,3 +37,40 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Guardrail 9 of the schedule bot: the live Home and Mass pages carry the
+  # generated regions of the commit just deployed. A mismatch opens an issue.
+  verify-live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compare live pages with the commit
+        run: node scripts/verify-live-schedule.mjs https://ukccatholic.org
+
+      - name: Report a mismatch
+        if: failure()
+        run: |
+          set -euo pipefail
+          title='Live schedule blocks do not match the deploy'
+          body="After deploying ${{ github.sha }}, the live Home or Mass page still shows different schedule blocks after about 12 minutes. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. See DEPLOY.md."
+          issue=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$title" --assignee "${{ github.repository_owner }}" --body "$body"
+          fi

@@ -55,6 +55,44 @@ does not unpublish it. Only four newest cards are displayed, not every stored PD
 copies it to the dated public path, and updates the manifest idempotently. The private
 `ukc-bulletin` repository calls it only after bulletin approval.
 
+### Mass schedule changes and holy days
+
+Changes to the standing Mass schedule (holy days, special Masses, moved or cancelled Masses) live
+in one file, `site/bulletins/services.json`. The contract is `scripts/services.schema.json`,
+shared with `ukc-bulletin`, whose Saturday publish will write this file from its services ledger.
+`scripts/build-schedule.mjs` renders it into static HTML between `<!-- generated:...:start -->`
+and `<!-- generated:...:end -->` markers. Nothing outside the markers is touched, and nothing
+inside them should be edited by hand.
+
+- Every page: after the weekend Mass times in the utility bar, a "Schedule changes this week"
+  link when a row falls in the next 7 days.
+- Home, `/sjb/`, `/ic/`, `/mass/`: a change notice before the page heading, next 14 days, at
+  most three dates. Parish pages show only their own church.
+- `/mass/`: "Upcoming changes and holy days" for the next 30 days (`#upcoming`, one anchor per
+  date as `#d-YYYY-MM-DD`), and the next date beside each holy day of obligation.
+
+Both languages are written on every run. The notice bar in `assets/announcements.js` is for
+urgent notices that are not Mass times; `verify-announcements.mjs` rejects a current or future
+notice that names a clock time.
+
+**The schedule bot** (`.github/workflows/schedule-pages.yml`) reruns the generator daily after
+midnight Pacific and whenever `site/bulletins/` changes on `main`, pushes only the generated
+regions, and starts the deploy. Its guardrails, kill switch and rollback are in `DEPLOY.md`.
+
+To run the generator by hand (before the bot is live, or to preview a change):
+
+```sh
+node scripts/verify-services.mjs        # the data follows the contract
+node scripts/build-schedule.mjs         # rewrite the regions for today (Pacific time)
+node scripts/build-bulletins.mjs        # carry the archive shell's utility bar into summary pages
+node scripts/build-schedule.mjs --check # what pull-request CI runs
+```
+
+`--today YYYY-MM-DD` builds as if it were another day, for previews and tests. The build date is
+stamped in the Mass page (`<!-- schedule as of ... -->`); `--check` rebuilds for that date, so CI
+fails only when pages disagree with the data, and prints a note when they are behind today.
+Emptying `services.json` removes every block and leaves the standing schedule.
+
 ### Signup language deployment gate
 
 Footer signup sends `Preferred language` as `en` or `es` from the page language. The API defaults

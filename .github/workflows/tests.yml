@@ -53,6 +53,25 @@ jobs:
       - name: Committed bulletin archive matches the manifest
         run: node scripts/build-bulletins.mjs --check
 
+      - name: Notice bar has no Mass times
+        run: node scripts/verify-announcements.mjs
+
+      - name: Mass schedule exceptions follow the contract
+        run: node scripts/verify-services.mjs
+
+      - name: Schedule generator
+        run: node scripts/test-build-schedule.mjs
+
+      # On main the schedule bot (schedule-pages.yml) rebuilds and runs this check
+      # itself after the Saturday data push, so it would only fail here in the
+      # minutes before the bot lands. Pull requests still get it.
+      - name: Committed schedule blocks match services.json
+        if: github.event_name != 'push'
+        run: node scripts/build-schedule.mjs --check
+
+      - name: Bot diff guard
+        run: node scripts/test-generated-diff.mjs
+
   api:
     name: Forms API
     runs-on: ubuntu-latest
