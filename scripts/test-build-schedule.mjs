@@ -12,14 +12,16 @@ import { run } from './build-schedule.mjs';
 import { clock, easter, holyDays, inWindow, nextHolyDays, notice, scheduleLink, upcoming, validate } from './schedule.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REAL = JSON.parse(readFileSync(path.join(ROOT, 'site/bulletins/services.json'), 'utf8'));
+// A frozen copy of the December 2026 rows, so the tests do not move when the live data does.
+const FIXTURE = path.join(ROOT, 'scripts/fixtures/services-2026-12.json');
+const REAL = JSON.parse(readFileSync(FIXTURE, 'utf8'));
 const rows = REAL.services;
 let passed = 0;
 const test = (name, fn) => { fn(); passed += 1; console.log(`  ok  ${name}`); };
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const withRow = (patch) => ({ ...clone(REAL), services: [{ ...clone(rows[0]), ...patch }] });
 
-test('the committed services.json is valid', () => {
+test('the fixture is valid', () => {
   assert.deepEqual(validate(REAL, '2026-12-01'), []);
 });
 
@@ -129,10 +131,11 @@ test('holy days: Easter, Ascension on Sunday, Saturday/Monday dispensation, Dec 
 const tmp = mkdtempSync(path.join(tmpdir(), 'ukc-schedule-'));
 try {
   const site = path.join(tmp, 'site');
-  for (const rel of ['index.html', 'sjb', 'ic', 'mass', 'about', 'bulletins/services.json',
+  for (const rel of ['index.html', 'sjb', 'ic', 'mass', 'about',
     'es/index.html', 'es/sjb', 'es/ic', 'es/mass', 'es/about']) {
     cpSync(path.join(ROOT, 'site', rel), path.join(site, rel), { recursive: true });
   }
+  cpSync(FIXTURE, path.join(site, 'bulletins/services.json'));
   const quiet = { siteRoot: site, log: () => {} };
   const read = (rel) => readFileSync(path.join(site, rel), 'utf8');
   const services = path.join(site, 'bulletins/services.json');

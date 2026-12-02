@@ -75,15 +75,17 @@ Both languages are written on every run. The notice bar in `assets/announcements
 urgent notices that are not Mass times; `verify-announcements.mjs` rejects a current or future
 notice that names a clock time.
 
-**Until the automatic rebuild is approved, run the generator by hand** after editing
-`services.json`, and again whenever a date enters or leaves a window (the pages do not change on
-their own as days pass):
+**The schedule bot** (`.github/workflows/schedule-pages.yml`) reruns the generator daily after
+midnight Pacific and whenever `site/bulletins/` changes on `main`, pushes only the generated
+regions, and starts the deploy. Its guardrails, kill switch and rollback are in `DEPLOY.md`.
+
+To run the generator by hand (before the bot is live, or to preview a change):
 
 ```sh
 node scripts/verify-services.mjs        # the data follows the contract
 node scripts/build-schedule.mjs         # rewrite the regions for today (Pacific time)
 node scripts/build-bulletins.mjs        # carry the archive shell's utility bar into summary pages
-node scripts/build-schedule.mjs --check # what CI runs
+node scripts/build-schedule.mjs --check # what pull-request CI runs
 ```
 
 `--today YYYY-MM-DD` builds as if it were another day, for previews and tests. The build date is

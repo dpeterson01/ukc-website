@@ -1,0 +1,158 @@
+name: Rebuild schedule blocks
+
+# The schedule bot (decision D1, guardrails approved by Derek 2026-12-01).
+# Re-renders the generated regions of the pages from site/bulletins/services.json
+# and pushes only those regions. It never writes data and never authors words.
+#
+#   Tier A  daily, shortly after midnight Pacific: rows enter and leave the 7, 14
+#           and 30-day windows as the date moves. Data unchanged.
+#   Tier B  the Saturday bulletin job pushes site/bulletins/services.json.
+#   Tier C  Derek commits a midweek edit to services.json. Same path as Tier B.
+#
+# Kill switch: set the repository variable DYNAMIC_PAGES to "off".
+# Rollback and the rest of the runbook: DEPLOY.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/bulletins/**'
+  schedule:
+    # 08:15 UTC is 00:15 PST and 01:15 PDT.
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+
+# contents: write to push the generated regions. actions: write to start the
+# Pages deploy, because a push made with GITHUB_TOKEN starts no workflows.
+# issues: write for the change log and failure reports. No other secrets.
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+# Same group as the Pages deploy, and neither cancels the other, so the bot
+# and a deploy never run at the same time.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: vars.DYNAMIC_PAGES != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild, check and push
+        id: push
+        run: |
+          set -euo pipefail
+          git config user.name 'ukc-schedule-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          summary="$RUNNER_TEMP/summary.txt"
+
+          rebuild() {
+            # Guardrail 3: the data must follow the contract before anything renders.
+            node scripts/verify-services.mjs
+            node scripts/build-schedule.mjs --summary "$summary"
+            # Summary pages copy the archive shell's chrome; keep them in step.
+            node scripts/build-bulletins.mjs
+          }
+
+          checks() {
+            # Guardrail 2: every changed line inside a generated region of a page.
+            node scripts/verify-generated-diff.mjs
+            # Guardrail 4: the repo checks.
+            node scripts/build-schedule.mjs --check
+            node scripts/build-bulletins.mjs --check
+            node scripts/verify-i18n.mjs
+            node scripts/verify-seo.mjs
+            node scripts/verify-dates.mjs
+            python3 scripts/verify-schemas.py
+            node scripts/verify-announcements.mjs
+            node scripts/test-build-schedule.mjs
+          }
+
+          # Guardrail 7: never force. If the Saturday job lands while this runs,
+          # start again from its commit rather than racing it.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            rebuild
+            if git diff --quiet; then
+              echo "No page changes."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            checks
+            {
+              echo "Rebuild schedule blocks ($(date -u +%Y-%m-%d))"
+              echo
+              if [ -s "$summary" ]; then cat "$summary"; else echo "Generated regions refreshed."; fi
+              echo
+              echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            } > "$RUNNER_TEMP/message.txt"
+            git commit -q -a -F "$RUNNER_TEMP/message.txt"
+            if git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push rejected (main moved). Retrying from the new main."
+          done
+          echo "Could not push after 3 attempts." >&2
+          exit 1
+
+      - name: Start the Pages deploy
+        if: steps.push.outputs.pushed == 'true'
+        run: gh workflow run deploy-pages.yml --ref main
+
+      - name: Post the change summary
+        if: steps.push.outputs.pushed == 'true'
+        run: |
+          set -euo pipefail
+          title='Schedule bot: change log'
+          issue=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          if [ -z "$issue" ]; then
+            issue=$(gh issue create --title "$title" --assignee "${{ github.repository_owner }}" \
+              --body "Each comment is one push by the schedule bot (.github/workflows/schedule-pages.yml): what changed on the pages, in plain words. Kill switch and rollback: DEPLOY.md." \
+              | sed 's#.*/##')
+          fi
+          gh issue comment "$issue" --body-file "$RUNNER_TEMP/message.txt"
+
+      - name: Report a failure
+        if: failure()
+        run: |
+          set -euo pipefail
+          title='Schedule bot failed'
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ steps.push.outputs.pushed }}" = 'true' ]; then
+            body="The schedule bot pushed its rebuild, then a later step failed (starting the deploy or posting the change log). Check that the Pages deploy ran. Run: $run_url. See DEPLOY.md."
+          else
+            body="The schedule bot stopped before pushing, so the live site is unchanged and still shows the standing schedule. Run: $run_url. Trigger: ${{ github.event_name }}. See DEPLOY.md for what to check."
+          fi
+          issue=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -n1)
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$title" --assignee "${{ github.repository_owner }}" --body "$body"
+          fi

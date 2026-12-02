@@ -282,7 +282,7 @@ try {
 
   // --services: the bulletin's schedule slice lands at site/bulletins/services.json, validated first.
   {
-    const realServices = JSON.parse(await readFile(new URL('bulletins/services.json', realSite), 'utf8'));
+    const realServices = JSON.parse(await readFile(new URL('./fixtures/services-2026-12.json', import.meta.url), 'utf8'));
     const slice = { ...realServices, updated: '2026-12-06', services: realServices.services.filter((row) => row.date >= '2026-12-06') };
     const servicesSource = path.join(root, 'services-slice.json');
     await writeFile(servicesSource, JSON.stringify(slice));

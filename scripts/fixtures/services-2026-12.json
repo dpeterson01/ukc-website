@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "updated": "2026-12-01",
+  "services": [
+    {
+      "id": "svc-20261208-sjb-0800",
+      "date": "2026-12-08",
+      "church": "sjb",
+      "time": "08:00",
+      "kind": "holyday",
+      "obligation": true,
+      "name": { "en": "Immaculate Conception", "es": "Inmaculada Concepción" },
+      "source": "issue 2026-12-06 calendar; Holli's Advent schedule 2026-11-25; Father confirmed (issue open item)"
+    },
+    {
+      "id": "svc-20261208-ic-1800",
+      "date": "2026-12-08",
+      "church": "ic",
+      "time": "18:00",
+      "kind": "holyday",
+      "obligation": true,
+      "name": { "en": "Immaculate Conception", "es": "Inmaculada Concepción" },
+      "note": { "en": "Our parish feast day", "es": "Fiesta de nuestra parroquia" },
+      "source": "issue 2026-12-06 calendar; Holli's Advent schedule 2026-11-25; Father confirmed (issue open item)"
+    },
+    {
+      "id": "svc-20261212-sjb-1100",
+      "date": "2026-12-12",
+      "church": "sjb",
+      "time": "11:00",
+      "kind": "special",
+      "name": { "en": "Our Lady of Guadalupe", "es": "Nuestra Señora de Guadalupe" },
+      "source": "issue 2026-12-06 calendar; Holli 2026-11-25"
+    },
+    {
+      "id": "svc-20261224-sjb-0800",
+      "date": "2026-12-24",
+      "church": "sjb",
+      "kind": "cancelled",
+      "replaces": "08:00",
+      "season": "christmas",
+      "reason": { "en": "Christmas Eve", "es": "Nochebuena" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's answers 2026-11-25 (no 8:00 AM Mass on Dec 24 or 25)"
+    },
+    {
+      "id": "svc-20261224-sjb-1630",
+      "date": "2026-12-24",
+      "church": "sjb",
+      "time": "16:30",
+      "kind": "special",
+      "vigil": true,
+      "season": "christmas",
+      "name": { "en": "Christmas Eve", "es": "Nochebuena" },
+      "note": { "en": "Children's Mass", "es": "Misa de los niños" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's Advent schedule 2026-11-25"
+    },
+    {
+      "id": "svc-20261224-sjb-1900",
+      "date": "2026-12-24",
+      "church": "sjb",
+      "time": "19:00",
+      "kind": "special",
+      "vigil": true,
+      "season": "christmas",
+      "name": { "en": "Christmas Eve", "es": "Nochebuena" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's Advent schedule 2026-11-25"
+    },
+    {
+      "id": "svc-20261224-ic-2230",
+      "date": "2026-12-24",
+      "church": "ic",
+      "time": "22:30",
+      "kind": "special",
+      "vigil": true,
+      "season": "christmas",
+      "name": { "en": "Christmas Eve", "es": "Nochebuena" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's Advent schedule 2026-11-25"
+    },
+    {
+      "id": "svc-20261225-ic-0800",
+      "date": "2026-12-25",
+      "church": "ic",
+      "kind": "cancelled",
+      "replaces": "08:00",
+      "season": "christmas",
+      "reason": { "en": "Christmas", "es": "Navidad" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's answers 2026-11-25 (no 8:00 AM Mass on Dec 24 or 25)"
+    },
+    {
+      "id": "svc-20261225-sjb-1000",
+      "date": "2026-12-25",
+      "church": "sjb",
+      "time": "10:00",
+      "kind": "holyday",
+      "obligation": true,
+      "season": "christmas",
+      "name": { "en": "The Nativity of the Lord", "es": "La Natividad del Señor" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's Advent schedule 2026-11-25"
+    },
+    {
+      "id": "svc-20270101-ic-0800",
+      "date": "2027-01-01",
+      "church": "ic",
+      "time": "08:00",
+      "kind": "holyday",
+      "obligation": true,
+      "season": "christmas",
+      "name": { "en": "Mary, the Holy Mother of God", "es": "Santa María, Madre de Dios" },
+      "note": { "en": "Followed by First Friday Adoration", "es": "Seguida de la Adoración del Primer Viernes" },
+      "source": "issue 2026-12-06 Christmas Mass Schedule; Holli's Advent schedule 2026-11-25; Father confirmed (issue open item)"
+    }
+  ]
+}
