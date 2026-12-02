@@ -9,6 +9,9 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # deploy-pages reads the uploaded artifact's metadata through the Actions API.
+  # Without this, deploys from 2026-12-02 failed with "Fetching artifact metadata failed".
+  actions: read
 
 # Shared with the schedule bot (schedule-pages.yml). Queue rather than cancel,
 # so a production deploy and a bot rebuild always run to the end one at a time.
