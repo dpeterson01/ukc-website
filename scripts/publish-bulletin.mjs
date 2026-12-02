@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildBulletins, summaryFile } from './build-bulletins.mjs';
 import { validateSummary } from './bulletin-summary-pages.mjs';
+import { validate as validateServices } from './schedule.mjs';
 
 const seasons = new Set(['advent', 'christmas', 'lent', 'easter', 'ordinary']);
 const defaultSiteRoot = path.resolve(import.meta.dirname, '..', 'site');
@@ -14,7 +15,7 @@ function parseArgs(argv) {
     const key = argv[index];
     const value = argv[index + 1];
     if (!key?.startsWith('--') || value === undefined) {
-      throw new Error('Usage: node scripts/publish-bulletin.mjs --date YYYY-MM-DD [--pdf /path/to/bulletin.pdf] [--summary /path/to/web-summary.json] [--published-at ISO-8601] [--title-en TEXT --title-es TEXT] [--headline-en TEXT [--headline-es TEXT]] [--season KEY]');
+      throw new Error('Usage: node scripts/publish-bulletin.mjs --date YYYY-MM-DD [--pdf /path/to/bulletin.pdf] [--summary /path/to/web-summary.json] [--services /path/to/services.json] [--published-at ISO-8601] [--title-en TEXT --title-es TEXT] [--headline-en TEXT [--headline-es TEXT]] [--season KEY]');
     }
     args[key.slice(2)] = value;
   }
@@ -44,7 +45,7 @@ async function readArchive(manifestPath) {
   }
 }
 
-export async function publishBulletin({ date, pdfPath, summaryPath, siteRoot = defaultSiteRoot, publishedAt, titleEn, titleEs, headlineEn, headlineEs, season, log = console }) {
+export async function publishBulletin({ date, pdfPath, summaryPath, servicesPath, siteRoot = defaultSiteRoot, publishedAt, titleEn, titleEs, headlineEn, headlineEs, season, log = console }) {
   validateDate(date);
   if (Boolean(titleEn?.trim()) !== Boolean(titleEs?.trim())) throw new Error('Pass both --title-en and --title-es, or neither');
   if (season !== undefined && !seasons.has(season)) throw new Error(`Invalid season: ${season}`);
@@ -75,6 +76,17 @@ export async function publishBulletin({ date, pdfPath, summaryPath, siteRoot = d
     if (season === undefined && seasons.has(summary.season)) season = summary.season;
     if (!titleEn?.trim()) { titleEn = summary.en.title; titleEs = summary.es.title; }
     if (!headlineEn?.trim()) { headlineEn = summary.en.headline; headlineEs = summary.es.headline; }
+  }
+  // The schedule exceptions from the bulletin's services ledger (decision D5): the rows dated on or
+  // after the issue date. Validated against the shared contract before anything is written, like the
+  // summary, then written whole to site/bulletins/services.json. Pages are not rebuilt here; the
+  // website's rebuild job (or build-schedule.mjs by hand) does that.
+  let services = null;
+  if (servicesPath) {
+    const parsed = JSON.parse(await readFile(path.resolve(servicesPath), 'utf8'));
+    const problems = validateServices(parsed, date);
+    if (problems.length) throw new Error(`Invalid services file:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
+    services = `${JSON.stringify(parsed, null, 2)}\n`;
   }
   const timestamp = existing?.publishedAt ?? publishedAt ?? new Date().toISOString();
   if (Number.isNaN(new Date(timestamp).valueOf())) throw new Error(`Invalid publication timestamp: ${timestamp}`);
@@ -109,6 +121,12 @@ export async function publishBulletin({ date, pdfPath, summaryPath, siteRoot = d
   if (source !== destination) await writeFile(destination, sourceBytes);
   if (summary) await writeFile(summaryFile(siteRoot, date), `${JSON.stringify(summary, null, 2)}\n`);
   await writeFile(manifestPath, `${JSON.stringify(archive, null, 2)}\n`);
+  let servicesFile = null;
+  if (services !== null) {
+    servicesFile = path.join(siteRoot, 'bulletins', 'services.json');
+    const current = await readFile(servicesFile, 'utf8').catch(() => null);
+    if (current !== services) await writeFile(servicesFile, services);
+  }
 
   const destinationStat = await stat(destination);
   if (destinationStat.size !== sourceBytes.length) throw new Error('Published PDF size does not match source');
@@ -121,7 +139,7 @@ export async function publishBulletin({ date, pdfPath, summaryPath, siteRoot = d
   } catch (error) {
     log.warn(`publish-bulletin: WARNING archive pages not rebuilt: ${error.message}`);
   }
-  return { destination, manifestPath, issue, archivePages };
+  return { destination, manifestPath, issue, archivePages, servicesFile };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -131,6 +149,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       date: args.date,
       pdfPath: args.pdf,
       summaryPath: args.summary,
+      servicesPath: args.services,
       siteRoot: args['site-root'] ? path.resolve(args['site-root']) : defaultSiteRoot,
       publishedAt: args['published-at'],
       titleEn: args['title-en'],

@@ -280,6 +280,34 @@ try {
   await writeFile(notPdf, 'not a PDF');
   await assert.rejects(publishBulletin({ ...options, pdfPath: notPdf }), /is not a PDF/);
 
+  // --services: the bulletin's schedule slice lands at site/bulletins/services.json, validated first.
+  {
+    const realServices = JSON.parse(await readFile(new URL('bulletins/services.json', realSite), 'utf8'));
+    const slice = { ...realServices, updated: '2026-12-06', services: realServices.services.filter((row) => row.date >= '2026-12-06') };
+    const servicesSource = path.join(root, 'services-slice.json');
+    await writeFile(servicesSource, JSON.stringify(slice));
+    const servicesTarget = path.join(siteRoot, 'bulletins', 'services.json');
+    const withServices = { ...options, date: '2026-12-06', publishedAt: '2026-12-05T20:30:00.000Z', servicesPath: servicesSource };
+    const published = await publishBulletin(withServices);
+    assert.equal(published.servicesFile, servicesTarget);
+    const written = await readFile(servicesTarget, 'utf8');
+    assert.deepEqual(JSON.parse(written), slice, 'the slice is written whole');
+    assert.ok(written.endsWith('}\n') && written.includes('\n  "services": ['), 'pretty JSON with a trailing newline');
+    await publishBulletin(withServices);
+    assert.equal(await readFile(servicesTarget, 'utf8'), written, 'publishing the same services file should be idempotent');
+
+    // A file that breaks the contract stops the publish before anything is written.
+    const bad = { ...slice, services: [{ ...slice.services[0], church: 'nowhere' }] };
+    await writeFile(servicesSource, JSON.stringify(bad));
+    const manifestBefore = await readFile(path.join(siteRoot, 'bulletins', 'index.json'), 'utf8');
+    await assert.rejects(publishBulletin({ ...withServices, date: '2026-12-13' }), /Invalid services file:[\s\S]*church must be one of/);
+    assert.equal(await readFile(servicesTarget, 'utf8'), written, 'a rejected services file leaves the old one');
+    assert.equal(await readFile(path.join(siteRoot, 'bulletins', 'index.json'), 'utf8'), manifestBefore, 'and publishes nothing else');
+
+    // The bulletin repo's switch looks for the flag in this file before passing it.
+    assert.match(await readFile(new URL('./publish-bulletin.mjs', import.meta.url), 'utf8'), /--services\b/);
+  }
+
   console.log('publish-bulletin test: OK');
 } finally {
   await rm(root, { recursive: true, force: true });
