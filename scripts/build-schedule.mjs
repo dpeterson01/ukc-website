@@ -217,7 +217,7 @@ export function run({ siteRoot = defaultSiteRoot, check = false, today = null, s
   return { ok: true, message: `build-schedule: ${written} of ${pages.size} page(s) updated, as of ${builtFor(siteRoot)}` };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const i = args.indexOf('--today');
   const today = i >= 0 ? args[i + 1] : null;

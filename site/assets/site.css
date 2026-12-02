@@ -964,6 +964,17 @@
 .utility-bar__times .label,
 .utility-bar__times .time { white-space: nowrap; }
 
+/* With the link, the times no longer fit one row between 1000px and about
+   1200px (or while the web fonts load). Wrap inside the bar rather than push
+   the page sideways. */
+.utility-bar__times {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  min-width: 0;
+}
+
+.utility-bar__contact { flex-shrink: 0; }
+
 /* S1: change notice before the page h1 (notification-banner pattern). */
 .svc-notice {
   background: var(--color-navy);
@@ -1119,6 +1130,8 @@
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--color-navy);
 }
 

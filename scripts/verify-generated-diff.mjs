@@ -72,7 +72,7 @@ export function verify({ ref = 'HEAD', cwd = ROOT } = {}) {
   return { problems, files: changed.length };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { problems, files } = verify({ ref: process.argv[2] ?? 'HEAD' });
   if (problems.length) {
     console.error(`verify-generated-diff: ${problems.length} problem(s)`);
