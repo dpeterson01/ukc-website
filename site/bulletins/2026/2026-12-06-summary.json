@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "date": "2026-12-06",
+  "season": "advent",
+  "nabNotice": "Scripture texts in this work are taken from the New American Bible with Revised New Testament and Revised Psalms and are used by permission of the copyright owner. All Rights Reserved.",
+  "readingsUrl": {
+    "en": "https://bible.usccb.org/bible/readings/120626.cfm",
+    "es": "https://bible.usccb.org/es/bible/lecturas/120626.cfm"
+  },
+  "en": {
+    "headline": "Prepare the way of the Lord",
+    "title": "Second Sunday of Advent",
+    "quote": {
+      "text": "… ‘Prepare the way of the Lord, make straight his paths.’",
+      "ref": "Mark 1:3"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflection",
+      "body": [
+        "On this Second Sunday of Advent the Church sends us out to the desert to meet John the Baptist. He wears camel’s hair and eats locusts and wild honey, and people from the whole countryside go out to hear him.",
+        "John’s message is simple: prepare the way of the Lord. He calls people to repent, to turn back toward God, and they come to be baptized and confess their sins. Then John points away from himself. One mightier than he is coming, and he will baptize with the Holy Spirit.",
+        "Isaiah opens with tender words: “Comfort, give comfort to my people, says your God.” Repentance is not God being harsh with us. It is God clearing a road so he can come close. Saint Peter adds that the Lord is patient with us, because he wants everyone to come to repentance.",
+        "What would it mean to make a straight path in our own lives this week? It might be a prayer we have let slip, or a grudge or habit that stands between us and God. The Sacrament of Reconciliation is a sure way to prepare. Light the second candle of the Advent wreath, and ask God to show you one path to straighten before Christmas."
+      ],
+      "question": "What is one path you will make straight for the Lord this week?"
+    },
+    "announcements": [
+      {
+        "title": "Becoming Catholic (OCIA)",
+        "body": "Curious about the faith? OCIA offers a place to ask questions and explore without commitment. Visit our website to start an inquiry."
+      },
+      {
+        "title": "Immaculate Conception obligation dispensed for Guadalupe Mass",
+        "body": "Tuesday, December 8 is the Solemnity of the Immaculate Conception of the Blessed Virgin Mary, a Holy Day of Obligation. In view of the great devotion many of our people have for Our Lady of Guadalupe, Bishop Tyson is dispensing the obligation to attend Mass December 8 for those who attend a Guadalupe Mass on Saturday, December 12, or a Vigil Mass on December 11."
+      },
+      {
+        "title": "Christmas Mass Schedule",
+        "body": "Christmas Eve, Thursday, December 24: Children's Mass at 4:30 PM and Mass at 7:00 PM at St. John the Baptist, and Mass at 10:30 PM at Immaculate Conception. Christmas Day, Friday, December 25: Mass at 10:00 AM at St. John the Baptist. There is no 8:00 AM Mass on December 24 or 25. Mary, the Holy Mother of God, Friday, January 1: Mass at 10:00 AM at Immaculate Conception."
+      }
+    ],
+    "formed": {
+      "title": "Opening the Word: Second Sunday of Advent, Year B",
+      "blurb": "A short reflection on this Sunday’s Gospel and John the Baptist’s call to prepare the way of the Lord. Watch it together and talk about one way your family can get ready for Christmas."
+    },
+    "cta": {
+      "label": "Advent prayers from the bishops",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "First Reading",
+        "ref": "Isaiah 40:1-5, 9-11"
+      },
+      {
+        "label": "Psalm",
+        "ref": "Psalm 85:9-10-11-12, 13-14"
+      },
+      {
+        "label": "Second Reading",
+        "ref": "2 Peter 3:8-14"
+      },
+      {
+        "label": "Gospel",
+        "ref": "Mark 1:1-8"
+      }
+    ]
+  },
+  "es": {
+    "headline": "Preparen el camino del Señor",
+    "title": "Segundo Domingo de Adviento",
+    "quote": {
+      "text": "… Preparen el camino del Señor, enderecen sus senderos.",
+      "ref": "Marcos 1:3"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflexión",
+      "body": [
+        "En este Segundo Domingo de Adviento, la Iglesia nos envía al desierto para encontrarnos con Juan el Bautista. Viste de pelo de camello y se alimenta de saltamontes y miel silvestre, y la gente de toda la región sale a escucharlo.",
+        "El mensaje de Juan es sencillo: preparen el camino del Señor. Llama a la gente a convertirse, a volver a Dios, y vienen a bautizarse y a confesar sus pecados. Luego Juan señala más allá de sí mismo. Viene uno más poderoso que él, que los bautizará con el Espíritu Santo.",
+        "Isaías comienza con palabras tiernas: «Consuelen, consuelen a mi pueblo, dice nuestro Dios». La conversión no es que Dios sea duro con nosotros. Es Dios abriendo un camino para acercarse. San Pedro añade que el Señor tiene paciencia con nosotros, porque quiere que todos se conviertan.",
+        "¿Qué significaría enderezar un sendero en nuestra propia vida esta semana? Puede ser una oración que hemos descuidado, o un rencor o un hábito que se interpone entre nosotros y Dios. El Sacramento de la Reconciliación es un camino seguro para prepararnos. Encienda la segunda vela de la corona de Adviento y pida a Dios que le muestre un sendero que enderezar antes de Navidad."
+      ],
+      "question": "¿Qué sendero enderezará para el Señor esta semana?"
+    },
+    "announcements": [
+      {
+        "title": "Hacerse católico (OICA)",
+        "body": "¿Tiene curiosidad por la fe? OICA ofrece un lugar para hacer preguntas y explorar sin compromiso. Visite nuestro sitio web para iniciar una solicitud."
+      },
+      {
+        "title": "Dispensa de la Inmaculada Concepción por la Misa de Guadalupe",
+        "body": "El martes 8 de diciembre es la Solemnidad de la Inmaculada Concepción de la Santísima Virgen María, día de precepto. En vista de la gran devoción que muchos de nuestros fieles tienen a Nuestra Señora de Guadalupe, el obispo Tyson dispensa de la obligación de asistir a Misa el 8 de diciembre a quienes asistan a una Misa de Guadalupe el sábado 12 de diciembre o a una Misa de vigilia el 11 de diciembre."
+      },
+      {
+        "title": "Horario de Misas de Navidad",
+        "body": "Nochebuena, jueves 24 de diciembre: Misa de los niños a las 4:30 p. m. y Misa a las 7:00 p. m. en San Juan Bautista, y Misa a las 10:30 p. m. en la Inmaculada Concepción. Día de Navidad, viernes 25 de diciembre: Misa a las 10:00 a. m. en San Juan Bautista. No hay Misa de las 8:00 a. m. el 24 ni el 25 de diciembre. Santa María, Madre de Dios, viernes 1 de enero: Misa a las 10:00 a. m. en la Inmaculada Concepción."
+      }
+    ],
+    "formed": {
+      "title": "Abriendo la Palabra: Segundo Domingo de Adviento, Año B",
+      "blurb": "Una breve reflexión sobre el Evangelio de este domingo y el llamado de Juan el Bautista a preparar el camino del Señor. Mírenlo juntos y conversen sobre una manera en que su familia puede prepararse para la Navidad."
+    },
+    "cta": {
+      "label": "Oraciones de Adviento de los obispos",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "Primera lectura",
+        "ref": "Isaías 40:1-5, 9-11"
+      },
+      {
+        "label": "Salmo",
+        "ref": "Salmo 85:9-10-11-12, 13-14"
+      },
+      {
+        "label": "Segunda lectura",
+        "ref": "2 Pedro 3:8-14"
+      },
+      {
+        "label": "Evangelio",
+        "ref": "Marcos 1:1-8"
+      }
+    ],
+    "translationReviewed": false
+  }
+}

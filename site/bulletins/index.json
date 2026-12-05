@@ -2,6 +2,24 @@
   "version": 1,
   "issues": [
     {
+      "date": "2026-12-06",
+      "title": "Weekly Parish Bulletin",
+      "path": "/bulletins/2026/2026-12-06-bulletin.pdf",
+      "bytes": 2678010,
+      "sha256": "585520592e3a6132920a12b45c55ecf70cb480d5b8764554383c0067b2b21591",
+      "publishedAt": "2026-12-05T20:00:52.084Z",
+      "liturgicalTitle": {
+        "en": "Second Sunday of Advent",
+        "es": "Segundo Domingo de Adviento"
+      },
+      "headline": {
+        "en": "Prepare the way of the Lord",
+        "es": "Preparen el camino del Señor"
+      },
+      "season": "advent",
+      "summary": true
+    },
+    {
       "date": "2026-11-29",
       "title": "Weekly Parish Bulletin",
       "path": "/bulletins/2026/2026-11-29-bulletin.pdf",
