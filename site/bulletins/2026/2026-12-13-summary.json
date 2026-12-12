@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "season": "advent",
+  "nabNotice": "Scripture texts in this work are taken from the New American Bible with Revised New Testament and Revised Psalms and are used by permission of the copyright owner. All Rights Reserved.",
+  "readingsUrl": {
+    "en": "https://bible.usccb.org/bible/readings/121326.cfm",
+    "es": "https://bible.usccb.org/es/bible/lecturas/121326.cfm"
+  },
+  "en": {
+    "headline": "Rejoice always: Gaudete Sunday",
+    "title": "Third Sunday of Advent",
+    "quote": {
+      "text": "Rejoice always. Pray without ceasing.",
+      "ref": "1 Thessalonians 5:16-17"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflection",
+      "body": [
+        "On this Third Sunday of Advent we light the rose candle. It is Gaudete Sunday, named for the first word of the Mass in Latin: rejoice. We are more than halfway to Christmas, and the readings lift our heads.",
+        "Saint Paul gives the Thessalonians a short rule of life: “Rejoice always. Pray without ceasing.” Isaiah sings of one anointed to bring glad tidings to the poor and to heal the brokenhearted. In the psalm Mary answers with her Magnificat, her spirit rejoicing in God her Savior.",
+        "Paul does not say to rejoice only when life is easy. He joins joy to prayer and to giving thanks in all circumstances. Joy that rests on God can hold even a hard season, because it does not depend on how the week is going.",
+        "In the Gospel, people come to ask John the Baptist who he is. He does not claim to be the Christ. John’s joy is in pointing to someone else. He was not the light, but came to testify to the light, and he tells them that the one they wait for is already among them, though they do not recognize him.",
+        "Christian joy is not a mood we force. It grows when we notice that Christ is already with us, in the Eucharist, in our families and in the people we serve this Christmas. This week, look for one place where he is already present, and let your joy point someone else toward him."
+      ],
+      "question": "Where is Christ already among you this week, waiting to be recognized?"
+    },
+    "announcements": [
+      {
+        "title": "Becoming Catholic (OCIA)",
+        "body": "Curious about the faith? OCIA offers a place to ask questions and explore without commitment. Visit our website to start an inquiry."
+      },
+      {
+        "title": "Christmas Mass Schedule",
+        "body": "Christmas Eve, Thursday, December 24: Children's Mass at 4:30 PM and Mass at 7:00 PM at St. John the Baptist, and Mass at 10:30 PM at Immaculate Conception. Christmas Day, Friday, December 25: Mass at 10:00 AM at St. John the Baptist. There is no 8:00 AM Mass on December 24 or 25. Mary, the Holy Mother of God, Friday, January 1: Mass at 10:00 AM at Immaculate Conception."
+      },
+      {
+        "title": "Advent Penitential Services",
+        "body": "St. Andrew Parish, Ellensburg: Friday, December 18, at 7:00 PM. Roslyn and Cle Elum: Monday, December 21, at 7:00 PM at St. John the Baptist, Cle Elum."
+      }
+    ],
+    "formed": {
+      "title": "Opening the Word: Third Sunday of Advent, Year B",
+      "blurb": "A short reflection on this Sunday’s Gospel, where John the Baptist points to the light that is coming. Watch it together and talk about one way your family can share Christmas joy."
+    },
+    "cta": {
+      "label": "Advent prayers from the bishops",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "First Reading",
+        "ref": "Isaiah 61:1-2a, 10-11"
+      },
+      {
+        "label": "Psalm",
+        "ref": "Luke 1:46-48, 49-50, 53-54"
+      },
+      {
+        "label": "Second Reading",
+        "ref": "1 Thessalonians 5:16-24"
+      },
+      {
+        "label": "Gospel",
+        "ref": "John 1:6-8, 19-28"
+      }
+    ]
+  },
+  "es": {
+    "headline": "Vivan siempre alegres: Domingo Gaudete",
+    "title": "Tercer Domingo de Adviento",
+    "quote": {
+      "text": "Vivan siempre alegres, oren sin cesar.",
+      "ref": "1 Tesalonicenses 5:16-17"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflexión",
+      "body": [
+        "En este Tercer Domingo de Adviento encendemos la vela rosada. Es el Domingo Gaudete, nombrado por la primera palabra de la Misa en latín: alégrense. Ya pasamos la mitad del camino hacia la Navidad, y las lecturas nos levantan la mirada.",
+        "San Pablo da a los tesalonicenses una breve regla de vida: «Vivan siempre alegres, oren sin cesar». Isaías canta de alguien ungido para anunciar la buena nueva a los pobres y curar a los de corazón quebrantado. En el salmo, María responde con su Magníficat, con su espíritu que se alegra en Dios, su Salvador.",
+        "Pablo no dice que nos alegremos solo cuando la vida es fácil. Une la alegría a la oración y a dar gracias en toda ocasión. La alegría que descansa en Dios puede sostener incluso un tiempo difícil, porque no depende de cómo vaya la semana.",
+        "En el Evangelio, la gente viene a preguntarle a Juan el Bautista quién es. Él no dice ser el Mesías. La alegría de Juan está en señalar a otro. Él no era la luz, sino testigo de la luz, y les dice que aquel a quien esperan ya está en medio de ellos, aunque no lo conocen.",
+        "La alegría cristiana no es un estado de ánimo que forzamos. Crece cuando notamos que Cristo ya está con nosotros, en la Eucaristía, en nuestras familias y en las personas a quienes servimos esta Navidad. Esta semana, busque un lugar donde él ya está presente, y deje que su alegría lleve a alguien más hacia él."
+      ],
+      "question": "¿Dónde está Cristo ya en medio de ustedes esta semana, esperando ser reconocido?"
+    },
+    "announcements": [
+      {
+        "title": "Hacerse católico (OICA)",
+        "body": "¿Tiene curiosidad por la fe? OICA ofrece un lugar para hacer preguntas y explorar sin compromiso. Visite nuestro sitio web para iniciar una solicitud."
+      },
+      {
+        "title": "Horario de Misas de Navidad",
+        "body": "Nochebuena, jueves 24 de diciembre: Misa de los niños a las 4:30 p. m. y Misa a las 7:00 p. m. en San Juan Bautista, y Misa a las 10:30 p. m. en la Inmaculada Concepción. Día de Navidad, viernes 25 de diciembre: Misa a las 10:00 a. m. en San Juan Bautista. No hay Misa de las 8:00 a. m. el 24 ni el 25 de diciembre. Santa María, Madre de Dios, viernes 1 de enero: Misa a las 10:00 a. m. en la Inmaculada Concepción."
+      },
+      {
+        "title": "Celebraciones penitenciales de Adviento",
+        "body": "Parroquia San Andrés, Ellensburg: viernes 18 de diciembre a las 7:00 p. m. Roslyn y Cle Elum: lunes 21 de diciembre a las 7:00 p. m. en San Juan Bautista, Cle Elum."
+      }
+    ],
+    "formed": {
+      "title": "Abriendo la Palabra: Tercer Domingo de Adviento, Año B",
+      "blurb": "Una breve reflexión sobre el Evangelio de este domingo, donde Juan el Bautista señala la luz que viene. Mírenlo juntos y conversen sobre una manera en que su familia puede compartir la alegría de la Navidad."
+    },
+    "cta": {
+      "label": "Oraciones de Adviento de los obispos",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "Primera lectura",
+        "ref": "Isaías 61:1-2a, 10-11"
+      },
+      {
+        "label": "Salmo",
+        "ref": "Lucas 1:46-48, 49-50, 53-54"
+      },
+      {
+        "label": "Segunda lectura",
+        "ref": "1 Tesalonicenses 5:16-24"
+      },
+      {
+        "label": "Evangelio",
+        "ref": "Juan 1:6-8, 19-28"
+      }
+    ],
+    "translationReviewed": true
+  }
+}

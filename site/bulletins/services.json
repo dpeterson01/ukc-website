@@ -1,45 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "services": [
-    {
-      "id": "svc-20261208-sjb-0800",
-      "date": "2026-12-08",
-      "church": "sjb",
-      "time": "08:00",
-      "kind": "holyday",
-      "obligation": true,
-      "name": {
-        "en": "Immaculate Conception",
-        "es": "Inmaculada Concepción"
-      },
-      "source": "issue 2026-12-06 calendar; Holli, Advent schedule answers 2026-11-25; Father, 12-06 review open item (closed)"
-    },
-    {
-      "id": "svc-20261208-ic-1800",
-      "date": "2026-12-08",
-      "church": "ic",
-      "time": "18:00",
-      "kind": "holyday",
-      "obligation": true,
-      "name": {
-        "en": "Immaculate Conception",
-        "es": "Inmaculada Concepción"
-      },
-      "source": "issue 2026-12-06 calendar; Holli, Advent schedule answers 2026-11-25; Father, 12-06 review open item (closed)"
-    },
-    {
-      "id": "svc-20261212-sjb-1100",
-      "date": "2026-12-12",
-      "church": "sjb",
-      "time": "11:00",
-      "kind": "special",
-      "name": {
-        "en": "Our Lady of Guadalupe",
-        "es": "Nuestra Señora de Guadalupe"
-      },
-      "source": "issue 2026-12-06 calendar; Holli, Advent schedule answers 2026-11-25 (item 7)"
-    },
     {
       "id": "svc-20261224-sjb-0800",
       "date": "2026-12-24",
