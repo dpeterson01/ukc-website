@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "date": "2026-12-20",
+  "season": "advent",
+  "nabNotice": "Scripture texts in this work are taken from the New American Bible with Revised New Testament and Revised Psalms and are used by permission of the copyright owner. All Rights Reserved.",
+  "readingsUrl": {
+    "en": "https://bible.usccb.org/bible/readings/122026.cfm",
+    "es": "https://bible.usccb.org/es/bible/lecturas/122026.cfm"
+  },
+  "en": {
+    "headline": "Mary’s yes: Fourth Sunday of Advent",
+    "title": "Fourth Sunday of Advent",
+    "quote": {
+      "text": "…Behold, I am the handmaid of the Lord. May it be done to me according to your word.",
+      "ref": "Luke 1:38"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflection",
+      "body": [
+        "On this Fourth Sunday of Advent we light the last candle. Christmas is only days away, and the readings bring us to the doorstep of Bethlehem and to a young woman in Nazareth.",
+        "In the first reading King David wants to build a house for the Lord. God turns the offer around. Through the prophet Nathan he promises to build David a house instead, a line of kings whose throne will stand forever. The psalm sings of that promise and of the Lord’s faithfulness through all generations.",
+        "In the Gospel the promise comes true in a way no one expected. The angel Gabriel is sent not to a palace but to Nazareth, to a virgin named Mary. Her son will be given the throne of David his father, and his kingdom will have no end. When Mary asks how this can be, Gabriel tells her that nothing is impossible for God.",
+        "Mary does not understand everything, but she trusts. “Behold, I am the handmaid of the Lord. May it be done to me according to your word.” Her yes makes room for God to dwell among us. David offered to build God a house. Mary becomes the house God chose.",
+        "In these last busy days before Christmas it is easy to fill every hour with our own plans. Saint Paul ends the second reading by giving glory to God, who is able to strengthen us. This week, find a quiet moment, read the Annunciation again, and offer the Lord your own yes."
+      ],
+      "question": "Where is God asking you to make room for him this Christmas?"
+    },
+    "announcements": [
+      {
+        "title": "Becoming Catholic (OCIA)",
+        "body": "Curious about the faith? OCIA offers a place to ask questions and explore without commitment. Visit our website to start an inquiry."
+      },
+      {
+        "title": "Christmas Mass Schedule",
+        "body": "Christmas Eve, Thursday, December 24: Children's Mass at 4:30 PM and Mass at 7:00 PM at St. John the Baptist, and Mass at 10:30 PM at Immaculate Conception. Christmas Day, Friday, December 25: Mass at 10:00 AM at St. John the Baptist. There is no 8:00 AM Mass on December 24 or 25. Mary, the Holy Mother of God, Friday, January 1: Mass at 10:00 AM at Immaculate Conception."
+      },
+      {
+        "title": "Advent Penitential Services",
+        "body": "Roslyn and Cle Elum: Monday, December 21, at 7:00 PM at St. John the Baptist, Cle Elum."
+      }
+    ],
+    "formed": {
+      "title": "Opening the Word: Fourth Sunday of Advent, Year B",
+      "blurb": "A short reflection on this Sunday’s Gospel, where Mary says yes to God’s plan. Watch it together and talk about one way your family can make room for Jesus this Christmas."
+    },
+    "cta": {
+      "label": "Advent prayers from the bishops",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "First Reading",
+        "ref": "2 Samuel 7:1-5, 8b-12, 14a, 16"
+      },
+      {
+        "label": "Psalm",
+        "ref": "Psalm 89:2-3, 4-5, 27, 29"
+      },
+      {
+        "label": "Second Reading",
+        "ref": "Romans 16:25-27"
+      },
+      {
+        "label": "Gospel",
+        "ref": "Luke 1:26-38"
+      }
+    ]
+  },
+  "es": {
+    "headline": "El sí de María: Cuarto Domingo de Adviento",
+    "title": "Cuarto Domingo de Adviento",
+    "quote": {
+      "text": "… Yo soy la esclava del Señor; cúmplase en mí lo que me has dicho.",
+      "ref": "Lucas 1:38"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflexión",
+      "body": [
+        "En este Cuarto Domingo de Adviento encendemos la última vela. Faltan solo unos días para la Navidad, y las lecturas nos llevan a la puerta de Belén y a una joven de Nazaret.",
+        "En la primera lectura, el rey David quiere construirle una casa al Señor. Dios le da la vuelta a la oferta. Por medio del profeta Natán promete construirle a David una casa, una descendencia de reyes cuyo trono durará para siempre. El salmo canta esa promesa y la fidelidad del Señor por todas las generaciones.",
+        "En el Evangelio la promesa se cumple como nadie lo esperaba. El ángel Gabriel no es enviado a un palacio, sino a Nazaret, a una virgen llamada María. Su hijo recibirá el trono de David, su padre, y su reino no tendrá fin. Cuando María pregunta cómo será esto, Gabriel le dice que para Dios nada es imposible.",
+        "María no lo entiende todo, pero confía: «Yo soy la esclava del Señor; cúmplase en mí lo que me has dicho». Su sí abre espacio para que Dios habite entre nosotros. David quiso construirle una casa a Dios. María se convierte en la casa que Dios eligió.",
+        "En estos últimos días tan ocupados antes de la Navidad, es fácil llenar cada hora con nuestros propios planes. San Pablo termina la segunda lectura dando gloria a Dios, que puede fortalecernos. Esta semana, busque un momento de silencio, lea de nuevo la Anunciación y ofrezca al Señor su propio sí."
+      ],
+      "question": "¿Dónde le pide Dios que le haga lugar en esta Navidad?"
+    },
+    "announcements": [
+      {
+        "title": "Hacerse católico (OICA)",
+        "body": "¿Tiene curiosidad por la fe? OICA ofrece un lugar para hacer preguntas y explorar sin compromiso. Visite nuestro sitio web para iniciar una solicitud."
+      },
+      {
+        "title": "Horario de Misas de Navidad",
+        "body": "Nochebuena, jueves 24 de diciembre: Misa de los niños a las 4:30 p. m. y Misa a las 7:00 p. m. en San Juan Bautista, y Misa a las 10:30 p. m. en la Inmaculada Concepción. Día de Navidad, viernes 25 de diciembre: Misa a las 10:00 a. m. en San Juan Bautista. No hay Misa de las 8:00 a. m. el 24 ni el 25 de diciembre. Santa María, Madre de Dios, viernes 1 de enero: Misa a las 10:00 a. m. en la Inmaculada Concepción."
+      },
+      {
+        "title": "Celebraciones penitenciales de Adviento",
+        "body": "Roslyn y Cle Elum: lunes 21 de diciembre a las 7:00 p. m. en San Juan Bautista, Cle Elum."
+      }
+    ],
+    "formed": {
+      "title": "Abriendo la Palabra: Cuarto Domingo de Adviento, Año B",
+      "blurb": "Una breve reflexión sobre el Evangelio de este domingo, donde María le dice sí al plan de Dios. Mírenlo juntos y conversen sobre una manera en que su familia puede hacerle lugar a Jesús en esta Navidad."
+    },
+    "cta": {
+      "label": "Oraciones de Adviento de los obispos",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    "readings": [
+      {
+        "label": "Primera lectura",
+        "ref": "2 Samuel 7:1-5, 8b-12, 14a, 16"
+      },
+      {
+        "label": "Salmo",
+        "ref": "Salmo 89:2-3, 4-5, 27, 29"
+      },
+      {
+        "label": "Segunda lectura",
+        "ref": "Romanos 16:25-27"
+      },
+      {
+        "label": "Evangelio",
+        "ref": "Lucas 1:26-38"
+      }
+    ],
+    "translationReviewed": false
+  }
+}
