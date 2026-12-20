@@ -4,7 +4,7 @@
  *   node scripts/test-build-schedule.mjs
  */
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -135,10 +135,17 @@ try {
     'es/index.html', 'es/sjb', 'es/ic', 'es/mass', 'es/about']) {
     cpSync(path.join(ROOT, 'site', rel), path.join(site, rel), { recursive: true });
   }
-  cpSync(FIXTURE, path.join(site, 'bulletins/services.json'));
   const quiet = { siteRoot: site, log: () => {} };
   const read = (rel) => readFileSync(path.join(site, rel), 'utf8');
   const services = path.join(site, 'bulletins/services.json');
+  // The copied pages carry whatever the live data last rendered. Empty every block first, so
+  // the fixture's first write always changes the pages and restamps them, whatever the live
+  // data happens to be. Without this, live rows matching the fixture's window left the old
+  // stamp in place and the first test failed (schedule bot, 2026-12-19).
+  mkdirSync(path.join(site, 'bulletins'), { recursive: true });
+  writeFileSync(services, '');
+  run({ ...quiet, today: '2026-12-01' });
+  cpSync(FIXTURE, services);
 
   test('write then --check for the same date passes', () => {
     assert.ok(run({ ...quiet, today: '2026-12-21' }).ok);
