@@ -26,6 +26,26 @@
   'use strict';
 
   root.UKC_ANNOUNCEMENTS = [
+    /* Advent Penitential Service, rescheduled after the weather cancellation.
+       Fr. Francisco asked Derek to post it, 2026-12-23. The time is in
+       services.json (svc-20261223-sjb-1800). Ends itself after Wed Dec 23.
+       [DEFERRED: Fr. Francisco's review of the Spanish text / Derek / not set] */
+    {
+      id: 'penitential-2026-12-23',
+      start: '2026-12-23',
+      end: '2026-12-23',
+      en: {
+        label: 'Advent Penitential Service tonight',
+        text: 'Rescheduled to tonight, Wed Dec 23, St. John the Baptist, Cle Elum. Both parishes welcome.',
+        cta: { text: 'Time and details', href: '/mass/#d-2026-12-23' },
+      },
+      es: {
+        label: 'Celebración penitencial de Adviento hoy',
+        text: 'Reprogramada para hoy, miér 23 de diciembre, San Juan Bautista, Cle Elum. '
+          + 'Ambas parroquias están invitadas.',
+        cta: { text: 'Hora y detalles', href: '/es/mass/#d-2026-12-23' },
+      },
+    },
     /* Thanksgiving schedule, Derek 2026-11-14. Same notice runs in the 11-15
        and 11-22 bulletins. Ends itself after Fri Nov 27.
        [DEFERRED: Fr. Francisco's review of the Spanish text / Derek / not set] */
