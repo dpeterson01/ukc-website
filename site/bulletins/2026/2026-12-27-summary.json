@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "date": "2026-12-27",
+  "season": "christmas",
+  "nabNotice": "Scripture texts in this work are taken from the New American Bible with Revised New Testament and Revised Psalms and are used by permission of the copyright owner. All Rights Reserved.",
+  "readingsUrl": {
+    "en": "https://bible.usccb.org/bible/readings/122726.cfm",
+    "es": "https://bible.usccb.org/es/bible/lecturas/122726.cfm"
+  },
+  "en": {
+    "headline": "The Holy Family: December 27",
+    "title": "The Holy Family of Jesus, Mary and Joseph",
+    "quote": {
+      "text": "The child grew and became strong, filled with wisdom; and the favor of God was upon him.",
+      "ref": "Luke 2:40"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflection",
+      "body": [
+        "Two days after Christmas, the Church turns from the manger to the home. Today we celebrate the Holy Family of Jesus, Mary and Joseph.",
+        "The first reading from Sirach speaks plainly. Honor your father and your mother. Care for them when they grow old, even when their strength fails. Kindness to a parent, Sirach says, will not be forgotten.",
+        "Saint Paul tells the Colossians how to live together. Put on compassion, kindness, humility, gentleness and patience. Bear with one another and forgive, as the Lord has forgiven you. Above all, put on love, and let the peace of Christ rule in your hearts.",
+        "In the Gospel, Mary and Joseph bring Jesus to the Temple, as the law of the Lord required. They are an ordinary family keeping the faith of their people. There Simeon takes the child in his arms and blesses God, and the prophet Anna gives thanks and speaks of him to all who await redemption. Then the family goes home to Nazareth, and the child grows strong, filled with wisdom.",
+        "Holiness grows in the same places for us, at the kitchen table, in the car, beside the bed of an aging parent. No family is perfect, and the Holy Family knew hardship too. This week, pray together once as a family, and offer one act of patience or forgiveness at home."
+      ],
+      "question": "Where does your family need the peace of Christ this week?"
+    },
+    "announcements": [
+      {
+        "title": "Becoming Catholic (OCIA)",
+        "body": "Curious about the faith? OCIA offers a place to ask questions and explore without commitment. Visit our website to start an inquiry."
+      },
+      {
+        "title": "No Faith Formation Classes",
+        "body": "There are no Faith Formation classes on Sunday, December 27, or Sunday, January 3, for Christmas and the New Year. Classes resume Sunday, January 10. Use these Sundays at home to read the Gospel together as a family."
+      },
+      {
+        "title": "In Our Prayers",
+        "body": "Father John Shaw, the most senior priest of the Diocese of Yakima, will be getting a referral to hospice care which will allow for more medical services for his health needs. Fr. John, 99, resides with his brother, Fr. William Shaw. Please keep Fr. John in your prayers as we continue to pray for all our seriously ill family, friends, loved ones, parishioners."
+      }
+    ],
+    "formed": {
+      "title": "Opening the Word: The Holy Family, Year B",
+      "blurb": "A five-minute reflection on this Sunday's readings. Watch it together and talk about one way your family can grow in patience and kindness this week."
+    },
+    "cta": {
+      "label": "The Christmas season from the bishops",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/christmas"
+    },
+    "readings": [
+      {
+        "label": "First Reading",
+        "ref": "Sirach 3:2-6, 12-14"
+      },
+      {
+        "label": "Psalm",
+        "ref": "Psalm 128:1-2, 3, 4-5."
+      },
+      {
+        "label": "Second Reading",
+        "ref": "Colossians 3:12-21"
+      },
+      {
+        "label": "Gospel",
+        "ref": "Luke 2:22-40"
+      }
+    ]
+  },
+  "es": {
+    "headline": "La Sagrada Familia: 27 de diciembre",
+    "title": "La Sagrada Familia de Jesús, María y José",
+    "quote": {
+      "text": "El niño iba creciendo y robusteciéndose, se llenaba de sabiduría y la gracia de Dios estaba con él.",
+      "ref": "Lucas 2:40"
+    },
+    "notice": null,
+    "reflection": {
+      "head": "Reflexión",
+      "body": [
+        "Dos días después de la Navidad, la Iglesia pasa del pesebre al hogar. Hoy celebramos a la Sagrada Familia de Jesús, María y José.",
+        "La primera lectura, del Eclesiástico, habla con claridad. Honra a tu padre y a tu madre. Cuídalos cuando envejezcan, aunque les falten las fuerzas. La bondad hacia un padre, dice el Eclesiástico, no será olvidada.",
+        "San Pablo enseña a los colosenses cómo vivir juntos. Revístanse de compasión, bondad, humildad, mansedumbre y paciencia. Sopórtense mutuamente y perdónense, como el Señor los ha perdonado. Sobre todo, revístanse del amor, y que la paz de Cristo reine en sus corazones.",
+        "En el Evangelio, María y José llevan a Jesús al Templo, como lo mandaba la ley del Señor. Son una familia sencilla que guarda la fe de su pueblo. Allí Simeón toma al niño en brazos y bendice a Dios, y la profetisa Ana da gracias y habla de él a todos los que esperan la redención. Luego la familia vuelve a Nazaret, y el niño crece fuerte, lleno de sabiduría.",
+        "Para nosotros, la santidad crece en los mismos lugares: en la mesa de la cocina, en el carro, junto a la cama de un padre anciano. Ninguna familia es perfecta, y la Sagrada Familia también conoció dificultades. Esta semana, recen juntos una vez en familia y ofrezcan en casa un acto de paciencia o de perdón."
+      ],
+      "question": "¿Dónde necesita su familia la paz de Cristo esta semana?"
+    },
+    "announcements": [
+      {
+        "title": "Hacerse católico (OICA)",
+        "body": "¿Tiene curiosidad por la fe? OICA ofrece un lugar para hacer preguntas y explorar sin compromiso. Visite nuestro sitio web para iniciar una solicitud."
+      },
+      {
+        "title": "No hay clases de Formación en la Fe",
+        "body": "No hay clases de Formación en la Fe el domingo 27 de diciembre ni el domingo 3 de enero, por Navidad y Año Nuevo. Las clases vuelven el domingo 10 de enero. Aprovechen estos domingos para leer juntos en casa el Evangelio en familia."
+      },
+      {
+        "title": "En nuestras oraciones",
+        "body": "El Padre John Shaw, el sacerdote de mayor edad de la Diócesis de Yakima, será referido a cuidados paliativos (hospicio), que le darán más atención médica para sus necesidades de salud. El Padre John, de 99 años, vive con su hermano, el Padre William Shaw. Por favor, mantengan al Padre John en sus oraciones, mientras seguimos rezando por todos nuestros familiares, amigos, seres queridos y feligreses gravemente enfermos."
+      }
+    ],
+    "formed": {
+      "title": "Abriendo la Palabra: La Sagrada Familia, Año B",
+      "blurb": "Una reflexión de cinco minutos sobre las lecturas de este domingo. Mírenla juntos y conversen sobre una manera en que su familia puede crecer en paciencia y bondad esta semana."
+    },
+    "cta": {
+      "label": "El tiempo de Navidad, de los obispos",
+      "url": "https://www.usccb.org/prayer-worship/liturgical-year/christmas"
+    },
+    "readings": [
+      {
+        "label": "Primera lectura",
+        "ref": "Eclesiástico 3:2-6, 12-14"
+      },
+      {
+        "label": "Salmo",
+        "ref": "Salmo 128:1-2, 3, 4-5"
+      },
+      {
+        "label": "Segunda lectura",
+        "ref": "Colosenses 3:12-21"
+      },
+      {
+        "label": "Evangelio",
+        "ref": "Lucas 2:22-40"
+      }
+    ],
+    "translationReviewed": false
+  }
+}

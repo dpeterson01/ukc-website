@@ -2,6 +2,24 @@
   "version": 1,
   "issues": [
     {
+      "date": "2026-12-27",
+      "title": "Weekly Parish Bulletin",
+      "path": "/bulletins/2026/2026-12-27-bulletin.pdf",
+      "bytes": 2678892,
+      "sha256": "2bf376683445eb1e3d5536e0c9651ce00f45ef3e9cdba86a0e8211bc4a8a0ef2",
+      "publishedAt": "2026-12-26T20:04:40.422Z",
+      "liturgicalTitle": {
+        "en": "The Holy Family of Jesus, Mary and Joseph",
+        "es": "La Sagrada Familia de Jesús, María y José"
+      },
+      "headline": {
+        "en": "The Holy Family: December 27",
+        "es": "La Sagrada Familia: 27 de diciembre"
+      },
+      "season": "christmas",
+      "summary": true
+    },
+    {
       "date": "2026-12-20",
       "title": "Weekly Parish Bulletin",
       "path": "/bulletins/2026/2026-12-20-bulletin.pdf",
